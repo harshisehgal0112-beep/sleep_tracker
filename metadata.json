@@ -1,0 +1,6 @@
+{
+  "name": "SOMNIA – Your Personal Sleep Universe",
+  "description": "Your Sleep. Your Universe. Your Evolution. An AI-powered sleep intelligence, lifestyle analytics, and personal wellness universe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
