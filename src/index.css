@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dark input[type="date"],
+  .dark input[type="time"] {
+    color-scheme: dark;
+  }
+}
+
+@keyframes gentle-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moon-glow-breathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.93);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes moon-halo-shimmer {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes galaxy-drift {
+  0% {
+    transform: scale(1.16) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.24) rotate(180deg);
+  }
+  100% {
+    transform: scale(1.16) rotate(360deg);
+  }
+}
+
+@keyframes starfield-drift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 420px 340px;
+  }
+}
+
+@keyframes warp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes warp-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes pastel-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes shooting-star {
+  0% {
+    transform: translate3d(-120px, -60px, 0) rotate(24deg) scaleX(0.4);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  38% {
+    transform: translate3d(520px, 230px, 0) rotate(24deg) scaleX(1.1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(520px, 230px, 0) rotate(24deg) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+.somnia-twinkle {
+  animation: gentle-twinkle 4.5s ease-in-out infinite;
+}
+
+.somnia-orbit {
+  animation: slow-orbit 90s linear infinite;
+}
+
+.somnia-orbit-reverse {
+  animation: slow-orbit 120s linear infinite reverse;
+}
+
+.somnia-moon-glow {
+  animation: moon-glow-breathe 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.somnia-moon-halo {
+  animation: moon-halo-shimmer 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.somnia-aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.somnia-float {
+  animation: pastel-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.somnia-float-slow {
+  animation: pastel-float 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.somnia-shooting-star {
+  animation: shooting-star 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.somnia-galaxy-move {
+  animation: galaxy-drift 65s linear infinite;
+  will-change: transform;
+}
+
+.somnia-galaxy-warp {
+  animation: galaxy-drift 4.5s linear infinite;
+  will-change: transform;
+}
+
+.somnia-warp-ring {
+  animation: warp-spin 3.2s linear infinite;
+  will-change: transform;
+}
+
+.somnia-warp-ring-reverse {
+  animation: warp-spin 4.8s linear infinite reverse;
+  will-change: transform;
+}
+
+.somnia-warp-core {
+  animation: warp-pulse 1.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.somnia-starfield {
+  background-image:
+    radial-gradient(1.3px 1.3px at 14% 18%, rgba(221, 214, 254, 0.65) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 38% 12%, rgba(251, 207, 232, 0.6) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 66% 24%, rgba(167, 243, 208, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 84% 16%, rgba(186, 230, 253, 0.6) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 24% 62%, rgba(253, 230, 138, 0.55) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 56% 74%, rgba(249, 168, 212, 0.5) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 78% 58%, rgba(196, 181, 253, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 92% 82%, rgba(167, 243, 208, 0.45) 50%, transparent 100%);
+  background-size: 420px 340px;
+}
+
+.somnia-starfield-moving {
+  animation: starfield-drift 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .somnia-twinkle,
+  .somnia-orbit,
+  .somnia-orbit-reverse,
+  .somnia-moon-glow,
+  .somnia-moon-halo,
+  .somnia-aurora,
+  .somnia-float,
+  .somnia-float-slow,
+  .somnia-shooting-star,
+  .somnia-galaxy-move,
+  .somnia-galaxy-warp,
+  .somnia-warp-ring,
+  .somnia-warp-ring-reverse,
+  .somnia-warp-core,
+  .somnia-starfield-moving {
+    animation: none !important;
+  }
+}
